@@ -41,8 +41,21 @@ document.querySelectorAll('video.gallery-hero').forEach((video) => {
   video.addEventListener('click', startPlayback);
 });
 
-// The saved theme is applied before paint by the init script in each page's
-// <head>; here we just flip it on click and remember the choice.
+// Reflect the saved theme onto <html>. The <head> init script does this before
+// first paint on a fresh load; pageshow also covers back/forward-cache restores,
+// which skip that script and would otherwise show a stale theme.
+function applyStoredTheme() {
+    let dark = false;
+    try {
+        dark = localStorage.getItem('theme') === 'dark';
+    } catch (e) {}
+    const root = document.documentElement;
+    if (dark) root.setAttribute('data-theme', 'dark');
+    else root.removeAttribute('data-theme');
+}
+
+window.addEventListener('pageshow', applyStoredTheme);
+
 themeToggle.addEventListener('click', () => {
     const root = document.documentElement;
     const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
