@@ -1,6 +1,4 @@
 const themeToggle = document.getElementById('theme-toggle');
-const sunIcon = document.getElementById('sun-icon');
-const moonIcon = document.getElementById('moon-icon');
 
 import { playhtml } from "https://unpkg.com/playhtml";
 
@@ -43,19 +41,30 @@ document.querySelectorAll('video.gallery-hero').forEach((video) => {
   video.addEventListener('click', startPlayback);
 });
 
+// The saved theme is applied before paint by the init script in each page's
+// <head>; here we just flip it on click and remember the choice.
 themeToggle.addEventListener('click', () => {
     const root = document.documentElement;
-    const currentBg = getComputedStyle(root).getPropertyValue('--bg-color').trim();
-
-    if (currentBg === getComputedStyle(root).getPropertyValue('--bg-color-light').trim()) {
-        root.style.setProperty('--bg-color', getComputedStyle(root).getPropertyValue('--bg-color-dark'));
-        root.style.setProperty('--text-color', getComputedStyle(root).getPropertyValue('--text-color-dark'));
-        sunIcon.style.display = 'none';
-        moonIcon.style.display = 'inline';
+    const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    if (next === 'dark') {
+        root.setAttribute('data-theme', 'dark');
     } else {
-        root.style.setProperty('--bg-color', getComputedStyle(root).getPropertyValue('--bg-color-light'));
-        root.style.setProperty('--text-color', getComputedStyle(root).getPropertyValue('--text-color-light'));
-        sunIcon.style.display = 'inline';
-        moonIcon.style.display = 'none';
+        root.removeAttribute('data-theme');
+    }
+    try {
+        localStorage.setItem('theme', next);
+    } catch (e) {}
+});
+
+// Creative object images are large PNGs; fade each one in once it has decoded
+// so pieces appear cleanly instead of streaming in top-down.
+document.querySelectorAll('.object-img').forEach((img) => {
+    const reveal = () => img.classList.add('is-loaded');
+    const decodeThenReveal = () => img.decode().then(reveal).catch(reveal);
+    if (img.complete) {
+        decodeThenReveal();
+    } else {
+        img.addEventListener('load', decodeThenReveal, { once: true });
+        img.addEventListener('error', reveal, { once: true });
     }
 });

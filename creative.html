@@ -6,8 +6,18 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Renn Su — Creative</title>
     <link rel="icon" type="image/png" href="./assets/cartoon.png" />
-    <link rel="stylesheet" href="styles.css?v=22">
+    <link rel="stylesheet" href="styles.css?v=23">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <script>
+        // Apply the saved theme before first paint (no flash); mark that JS is on.
+        (function () {
+            var root = document.documentElement;
+            root.classList.add('js');
+            try {
+                if (localStorage.getItem('theme') === 'dark') root.setAttribute('data-theme', 'dark');
+            } catch (e) {}
+        })();
+    </script>
 </head>
 
 <body>
@@ -63,7 +73,7 @@
                 <div class="object-grid" id="view-grid">
                     <a class="object-tile" href="/projects/project-mogoff">
                         <div class="object-stage">
-                            <img class="object-img" src="./assets/objects/mogoffobject.png" alt="Exhibition Match">
+                            <img class="object-img" decoding="async" src="./assets/objects/mogoffobject.png" alt="Exhibition Match">
                         </div>
                         <div class="object-caption">
                             <span class="object-title">Exhibition Match</span>
@@ -73,7 +83,7 @@
 
                     <a class="object-tile" href="/projects/project-reliquery">
                         <div class="object-stage">
-                            <img class="object-img" src="./assets/objects/reliQUERYobject.png" alt="Reliquery">
+                            <img class="object-img" decoding="async" src="./assets/objects/reliQUERYobject.png" alt="Reliquery">
                         </div>
                         <div class="object-caption">
                             <span class="object-title">Reliquery</span>
@@ -83,7 +93,7 @@
 
                     <a class="object-tile" href="/projects/project-cyborgautopsy">
                         <div class="object-stage">
-                            <img class="object-img" src="./assets/objects/cyborgautopsy.png" alt="Cyberautopsy">
+                            <img class="object-img" decoding="async" src="./assets/objects/cyborgautopsy.png" alt="Cyberautopsy">
                         </div>
                         <div class="object-caption">
                             <span class="object-title">Cyberautopsy</span>
@@ -93,7 +103,7 @@
 
                     <a class="object-tile" href="/projects/project-mycelial">
                         <div class="object-stage">
-                            <img class="object-img" src="./assets/objects/mycelialobject.png" alt="Mycelian">
+                            <img class="object-img" decoding="async" src="./assets/objects/mycelialobject.png" alt="Mycelian">
                         </div>
                         <div class="object-caption">
                             <span class="object-title">Mycelian</span>
@@ -103,7 +113,7 @@
 
                     <a class="object-tile" href="/projects/project-dragonfan">
                         <div class="object-stage">
-                            <img class="object-img" src="./assets/objects/dragonfanobject.png"
+                            <img class="object-img" decoding="async" src="./assets/objects/dragonfanobject.png"
                                 alt="龙扇/Dragon Fan">
                         </div>
                         <div class="object-caption">

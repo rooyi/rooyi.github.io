@@ -9,6 +9,12 @@
   --text-color: var(--text-color-light);
 }
 
+/* Dark mode: toggled via the data-theme attribute, remembered across pages. */
+:root[data-theme="dark"] {
+  --bg-color: var(--bg-color-dark);
+  --text-color: var(--text-color-dark);
+}
+
 body {
   font-family: Arial, sans-serif;
   background-color: var(--bg-color);
@@ -72,6 +78,14 @@ header {
 
 #moon-icon {
   display: none;
+}
+
+:root[data-theme="dark"] #sun-icon {
+  display: none;
+}
+
+:root[data-theme="dark"] #moon-icon {
+  display: inline;
 }
 
 /* Main Layout */
@@ -384,7 +398,7 @@ a {
 
 .publication-item:hover {
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-  background-color: rgba(0, 0, 0, 0.05);
+  background-color: rgba(0, 0, 0, 0.1);
 }
 
 .publication-image {
@@ -624,6 +638,17 @@ footer {
   transition: transform 0.45s cubic-bezier(0.22, 0.7, 0.2, 1);
 }
 
+/* Fade each piece in once its image has decoded (see script.js). Gated on .js
+   so the images stay visible with no JavaScript. */
+.js .object-img {
+  opacity: 0;
+  transition: opacity 0.6s ease, transform 0.45s cubic-bezier(0.22, 0.7, 0.2, 1);
+}
+
+.js .object-img.is-loaded {
+  opacity: 1;
+}
+
 /* Lift the piece on hover */
 .object-tile:hover .object-img {
   transform: translateY(-11px);
@@ -690,6 +715,7 @@ footer {
 
 @media (prefers-reduced-motion: reduce) {
   .object-img,
+  .js .object-img,
   .object-tile:hover .object-img,
   .object-title::after {
     transition: none;
