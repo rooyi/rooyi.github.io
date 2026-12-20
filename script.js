@@ -32,6 +32,17 @@ playhtml.init({
   }
 });
 
+// Hero gallery videos preload and show their real first frame (no poster), so a
+// single click anywhere on the video starts playback. After it has started, the
+// native controls take over.
+document.querySelectorAll('video.gallery-hero').forEach((video) => {
+  const startPlayback = () => {
+    video.play();
+    video.removeEventListener('click', startPlayback);
+  };
+  video.addEventListener('click', startPlayback);
+});
+
 themeToggle.addEventListener('click', () => {
     const root = document.documentElement;
     const currentBg = getComputedStyle(root).getPropertyValue('--bg-color').trim();

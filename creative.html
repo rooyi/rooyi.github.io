@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Renn Su — Creative</title>
+    <link rel="icon" type="image/png" href="./assets/cartoon.png" />
+    <link rel="stylesheet" href="styles.css?v=22">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+</head>
+
+<body>
+    <header>
+        <nav>
+            <ul class="nav-list">
+                <li><a href="/">Research</a></li>
+                <li><a href="/creative">Creative</a></li>
+            </ul>
+        </nav>
+        <button id="theme-toggle">
+            <img id="sun-icon" src="./assets/sun-icon.png" alt="Light Mode">
+            <img id="moon-icon" src="./assets/moon-icon.png" alt="Dark Mode">
+        </button>
+    </header>
+
+    <div class="big-div">
+        <div class="sidebar">
+            <div class="profile-picture">
+                <img src="./assets/placeholder.jpg" alt="Me" />
+            </div>
+            <h2 class="name">Renn Su</h2>
+            <p class="title">Palo Alto, CA</p>
+            <div class="social-links">
+                <a href="mailto:rrsu@cs.stanford.edu"><i class="fas fa-envelope"></i></a>
+                <a href="https://scholar.google.com/citations?user=cT-MCq4AAAAJ"><i class="fas fa-graduation-cap"></i></a>
+                <a href="https://github.com/rrsudev"><i class="fab fa-github"></i></a>
+                <a href="https://www.linkedin.com/in/rooyi/"><i class="fab fa-linkedin"></i></a>
+            </div>
+        </div>
+        <div class="main-content">
+            <section class="section" style="padding-top: 1rem;">
+                <div class="creative-intro">
+                    <!-- <h1 class="greeting-text">Creative</h1>
+                    <p class="about-p">
+                        A cabinet of objects.
+                    </p> -->
+                </div>
+
+                <div class="works-bar">
+                    <div class="view-toggle" role="group" aria-label="View works as">
+                        <button class="view-btn is-active" type="button" data-view="grid"
+                            aria-pressed="true">Grid</button>
+                        <span class="view-sep" aria-hidden="true">/</span>
+                        <button class="view-btn" type="button" data-view="index"
+                            aria-pressed="false">Index</button>
+                    </div>
+                </div>
+
+                <!-- To add an object: copy an .object-tile block, set its href,
+                     image, title, and year. Add a matching .index-row below. -->
+
+                <div class="object-grid" id="view-grid">
+                    <a class="object-tile" href="/projects/project-mogoff">
+                        <div class="object-stage">
+                            <img class="object-img" src="./assets/objects/mogoffobject.png" alt="Exhibition Match">
+                        </div>
+                        <div class="object-caption">
+                            <span class="object-title">Exhibition Match</span>
+                            <span class="object-year">2026</span>
+                        </div>
+                    </a>
+
+                    <a class="object-tile" href="/projects/project-reliquery">
+                        <div class="object-stage">
+                            <img class="object-img" src="./assets/objects/reliQUERYobject.png" alt="Reliquery">
+                        </div>
+                        <div class="object-caption">
+                            <span class="object-title">Reliquery</span>
+                            <span class="object-year">2026</span>
+                        </div>
+                    </a>
+
+                    <a class="object-tile" href="/projects/project-cyborgautopsy">
+                        <div class="object-stage">
+                            <img class="object-img" src="./assets/objects/cyborgautopsy.png" alt="Cyberautopsy">
+                        </div>
+                        <div class="object-caption">
+                            <span class="object-title">Cyberautopsy</span>
+                            <span class="object-year">2025</span>
+                        </div>
+                    </a>
+
+                    <a class="object-tile" href="/projects/project-mycelial">
+                        <div class="object-stage">
+                            <img class="object-img" src="./assets/objects/mycelialobject.png" alt="Mycelian">
+                        </div>
+                        <div class="object-caption">
+                            <span class="object-title">Mycelian</span>
+                            <span class="object-year">2026</span>
+                        </div>
+                    </a>
+
+                    <a class="object-tile" href="/projects/project-dragonfan">
+                        <div class="object-stage">
+                            <img class="object-img" src="./assets/objects/dragonfanobject.png"
+                                alt="龙扇/Dragon Fan">
+                        </div>
+                        <div class="object-caption">
+                            <span class="object-title">龙扇/Dragon Fan</span>
+                            <span class="object-year">2024</span>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Index view: the same works as a leader-dot contents list, in
+                     reverse chronological order (newest first). -->
+                <div class="object-index" id="view-index" hidden>
+                    <a class="index-row" href="/projects/project-mycelial">
+                        <span class="index-name">Mycelian</span>
+                        <span class="index-leader" aria-hidden="true"></span>
+                        <span class="index-year">2026</span>
+                    </a>
+                    <a class="index-row" href="/projects/project-reliquery">
+                        <span class="index-name">Reliquery</span>
+                        <span class="index-leader" aria-hidden="true"></span>
+                        <span class="index-year">2026</span>
+                    </a>
+                    <a class="index-row" href="/projects/project-mogoff">
+                        <span class="index-name">Exhibition Match</span>
+                        <span class="index-leader" aria-hidden="true"></span>
+                        <span class="index-year">2026</span>
+                    </a>
+                    <a class="index-row" href="/projects/project-cyborgautopsy">
+                        <span class="index-name">Cyberautopsy</span>
+                        <span class="index-leader" aria-hidden="true"></span>
+                        <span class="index-year">2025</span>
+                    </a>
+                    <a class="index-row" href="/projects/project-dragonfan">
+                        <span class="index-name">龙扇/Dragon Fan</span>
+                        <span class="index-leader" aria-hidden="true"></span>
+                        <span class="index-year">2024</span>
+                    </a>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Renn Su. All rights reserved.</p>
+    </footer>
+
+    <script type="module" src="script.js"></script>
+    <script>
+        // Toggle between the object grid and the leader-dot index; remember the choice.
+        (function () {
+            const buttons = Array.from(document.querySelectorAll(".view-btn"));
+            const views = {
+                grid: document.getElementById("view-grid"),
+                index: document.getElementById("view-index"),
+            };
+            const KEY = "creative-view";
+
+            function setView(name) {
+                if (!views[name]) name = "grid";
+                Object.entries(views).forEach(([key, el]) => {
+                    el.hidden = key !== name;
+                });
+                buttons.forEach((b) => {
+                    const active = b.dataset.view === name;
+                    b.classList.toggle("is-active", active);
+                    b.setAttribute("aria-pressed", active ? "true" : "false");
+                });
+                try {
+                    localStorage.setItem(KEY, name);
+                } catch (e) {}
+            }
+
+            buttons.forEach((b) => b.addEventListener("click", () => setView(b.dataset.view)));
+
+            let saved = "grid";
+            try {
+                saved = localStorage.getItem(KEY) || "grid";
+            } catch (e) {}
+            setView(saved);
+        })();
+    </script>
+</body>
+
+</html>

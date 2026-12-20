@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exhibition Match — Renn Su</title>
+    <link rel="icon" type="image/png" href="../assets/cartoon.png" />
+    <link rel="stylesheet" href="../styles.css?v=22">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+</head>
+
+<body>
+    <header>
+        <nav>
+            <ul class="nav-list">
+                <li><a href="/">Research</a></li>
+                <li><a href="/creative">Creative</a></li>
+            </ul>
+        </nav>
+        <button id="theme-toggle">
+            <img id="sun-icon" src="../assets/sun-icon.png" alt="Light Mode">
+            <img id="moon-icon" src="../assets/moon-icon.png" alt="Dark Mode">
+        </button>
+    </header>
+
+    <main class="project-page">
+        <a class="back-link" href="/creative" aria-label="Back to Creative"><i class="fas fa-arrow-left"></i></a>
+
+        <div class="project-hero">
+            <img src="../assets/objects/mogoffobject.png" alt="Exhibition Match">
+        </div>
+
+        <div class="project-head">
+            <h1 class="project-detail-title">Exhibition Match</h1>
+        </div>
+
+        <div class="project-detail-meta">
+            <p class="project-meta-line">NODE Foundation, 2026</p>
+            <p class="project-meta-line">Winner of the Human in the Loop Hackathon, Generative Art Track</p>
+        </div>
+
+        <p class="project-detail-desc">
+            <em>Exhibition Match</em> is a commentary on the performance and commodification of
+            masculinity in modern culture. Artifacts from the British Museum fight in a 90s-style
+            fighting game, slowly morphing into masculine ideals from the age of &lsquo;looksmaxxing&rsquo;.
+            The work explores systems with the authority to assign value, whether historical
+            significance or physical beauty. When masculinity becomes an optimization function,
+            who is left to appreciate the performance? What does it actually mean to win?
+        </p>
+
+        <p class="project-detail-tools">
+            <span class="tools-label">Tools &amp; Materials:</span>
+            TouchDesigner, 3D modelling
+        </p>
+
+        <p class="project-detail-tools">
+            <span class="tools-label">Collaborators:</span>
+            Daisy Wang
+        </p>
+
+        <section class="gallery-section">
+            <h2 class="gallery-heading">Gallery</h2>
+            <!-- Highlighted hero video, a mirrored pair of the two secondary videos,
+                 then the photos as a collage. The hero is HDR (HLG/BT.2020): a JPEG
+                 poster renders untone-mapped and looks desaturated, so we preload the
+                 video and show its real first frame (the browser tone-maps it), then
+                 start playback on click (see script.js). -->
+            <video class="gallery-hero" style="--ar: 1.778" src="../assets/gallery/exhibitionmatch/mogfullmorning.mp4" controls playsinline preload="auto" aria-label="Full view of the Exhibition Match installation"></video>
+            <div class="gallery-pair">
+                <video style="--ar: 1.778" src="../assets/gallery/exhibitionmatch/moggallerystructure.mp4" poster="../assets/gallery/exhibitionmatch/moggallerystructure-poster.jpg" controls playsinline preload="none" aria-label="The gallery installation structure"></video>
+                <video style="--ar: 1.778" src="../assets/gallery/exhibitionmatch/moginteraction.mp4" poster="../assets/gallery/exhibitionmatch/moginteraction-poster.jpg" controls playsinline preload="none" aria-label="A visitor interacting with the fighting game"></video>
+            </div>
+            <div class="gallery-pair">
+                <img style="--ar: 1.333" src="../assets/gallery/exhibitionmatch/mogambiance.JPG" alt="Ambiance of the Exhibition Match installation">
+                <img style="--ar: 1.333" src="../assets/gallery/exhibitionmatch/mogaudience.JPG" alt="Audience at the Exhibition Match exhibition">
+                <img style="--ar: 1.333" src="../assets/gallery/exhibitionmatch/mogfullnight.JPG" alt="The installation at night">
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Renn Su. All rights reserved.</p>
+    </footer>
+
+    <script type="module" src="../script.js"></script>
+</body>
+
+</html>
