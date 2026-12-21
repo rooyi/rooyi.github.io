@@ -30,15 +30,11 @@ playhtml.init({
   }
 });
 
-// Hero gallery videos preload and show their real first frame (no poster), so a
-// single click anywhere on the video starts playback. After it has started, the
-// native controls take over.
-document.querySelectorAll('video.gallery-hero').forEach((video) => {
-  const startPlayback = () => {
-    video.play();
-    video.removeEventListener('click', startPlayback);
-  };
-  video.addEventListener('click', startPlayback);
+// Start the muted hero video on load. This backs up the autoplay attribute, which
+// a browser may skip (e.g. if the tab was backgrounded while the page loaded).
+document.querySelectorAll('video.gallery-hero[autoplay]').forEach((video) => {
+  video.muted = true;
+  video.play().catch(() => {});
 });
 
 // Reflect the saved theme onto <html>. The <head> init script does this before
@@ -69,8 +65,8 @@ themeToggle.addEventListener('click', () => {
     } catch (e) {}
 });
 
-// Creative object images are large PNGs; fade each one in once it has decoded
-// so pieces appear cleanly instead of streaming in top-down.
+// Fade each Creative object image in once it has decoded, so pieces appear
+// cleanly rather than popping in.
 document.querySelectorAll('.object-img').forEach((img) => {
     const reveal = () => img.classList.add('is-loaded');
     const decodeThenReveal = () => img.decode().then(reveal).catch(reveal);

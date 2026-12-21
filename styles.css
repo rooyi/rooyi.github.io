@@ -499,6 +499,41 @@ a {
   margin-bottom: 20px;
 }
 
+/* Desktop: give the intro more breathing room so the about text, interests, and
+   updates fill the first screen and Experience is revealed on the next scroll. */
+@media (min-width: 769px) {
+  /* Fill the first screen so Experience always starts below the fold. */
+  #about {
+    min-height: calc(100vh - 80px);
+    box-sizing: border-box;
+  }
+  .greeting-text {
+    font-size: 30px;
+  }
+  .about-p {
+    font-size: 19px;
+    line-height: 1.6;
+  }
+  .about-p + .about-p {
+    margin-top: 24px;
+  }
+  .interests-updates-container {
+    margin-top: 32px;
+    gap: 32px;
+  }
+  .interests h3,
+  .updates-section h3 {
+    font-size: 26px;
+    margin-bottom: 14px;
+  }
+  .updates-box {
+    max-height: 200px;
+  }
+  .experience-section {
+    margin-top: 3.5rem;
+  }
+}
+
 .timeline-container {
   max-height: 225px;
   overflow-y: auto;

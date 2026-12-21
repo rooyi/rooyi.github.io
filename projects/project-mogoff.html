@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Exhibition Match — Renn Su</title>
     <link rel="icon" type="image/png" href="../assets/cartoon.png" />
-    <link rel="stylesheet" href="../styles.css?v=23">
+    <link rel="stylesheet" href="../styles.css?v=24">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
     <script>
         // Apply the saved theme before first paint (no flash); mark that JS is on.
@@ -72,11 +72,10 @@
         <section class="gallery-section">
             <h2 class="gallery-heading">Gallery</h2>
             <!-- Highlighted hero video, a mirrored pair of the two secondary videos,
-                 then the photos as a collage. The hero is HDR (HLG/BT.2020): a JPEG
-                 poster renders untone-mapped and looks desaturated, so we preload the
-                 video and show its real first frame (the browser tone-maps it), then
-                 start playback on click (see script.js). -->
-            <video class="gallery-hero" style="--ar: 1.778" src="../assets/gallery/exhibitionmatch/mogfullmorning.mp4" controls playsinline preload="auto" aria-label="Full view of the Exhibition Match installation"></video>
+                 then the photos as a collage. The hero autoplays muted on load (so it
+                 is tone-mapped rather than showing a desaturated HDR poster); controls
+                 let the viewer unmute and replay. -->
+            <video class="gallery-hero" style="--ar: 1.778" src="../assets/gallery/exhibitionmatch/mogfullmorning.mp4" autoplay muted loop playsinline controls preload="auto" aria-label="Full view of the Exhibition Match installation"></video>
             <div class="gallery-pair">
                 <video style="--ar: 1.778" src="../assets/gallery/exhibitionmatch/moggallerystructure.mp4" poster="../assets/gallery/exhibitionmatch/moggallerystructure-poster.jpg" controls playsinline preload="none" aria-label="The gallery installation structure"></video>
                 <video style="--ar: 1.778" src="../assets/gallery/exhibitionmatch/moginteraction.mp4" poster="../assets/gallery/exhibitionmatch/moginteraction-poster.jpg" controls playsinline preload="none" aria-label="A visitor interacting with the fighting game"></video>
@@ -93,7 +92,7 @@
         <p>&copy; 2026 Renn Su. All rights reserved.</p>
     </footer>
 
-    <script type="module" src="../script.js"></script>
+    <script type="module" src="../script.js?v=2"></script>
 </body>
 
 </html>
