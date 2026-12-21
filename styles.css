@@ -201,7 +201,7 @@ header {
   font-size: 28px;
   line-height: 1;
   margin-top: 0;
-  margin-bottom: 0;
+  margin-bottom: 14px;
 }
 
 .about-p {
@@ -499,35 +499,50 @@ a {
   margin-bottom: 20px;
 }
 
-/* Desktop: give the intro more breathing room so the about text, interests, and
-   updates fill the first screen and Experience is revealed on the next scroll. */
+/* Desktop hero: the about text, interests, and updates fill exactly the first
+   screen; Experience and everything below are revealed on the next scroll.
+   Type sizes and spacing scale with viewport height (vh), so the block stays
+   snug on short laptops and breathes on tall monitors without ever overflowing. */
 @media (min-width: 769px) {
-  /* Fill the first screen so Experience always starts below the fold. */
+  /* Fill the first screen (header is 64px) so Experience starts below the fold. */
   #about {
-    min-height: calc(100vh - 80px);
+    min-height: calc(100vh - 64px);
     box-sizing: border-box;
+    padding-top: clamp(1.5rem, 5vh, 3rem);
+    padding-bottom: clamp(1rem, 4vh, 2.5rem);
+    /* Center the hero block in the first screen so it fills tall monitors, but
+       fall back to top-aligned on short screens so nothing hides under the
+       sticky header. */
+    align-items: safe center;
   }
   .greeting-text {
-    font-size: 30px;
+    font-size: clamp(28px, 3.4vh, 32px);
+    margin-bottom: clamp(10px, 1.5vh, 16px);
   }
   .about-p {
-    font-size: 19px;
-    line-height: 1.6;
+    font-size: clamp(17px, 2.15vh, 19px);
+    line-height: 1.5;
   }
   .about-p + .about-p {
-    margin-top: 24px;
+    margin-top: clamp(12px, 2.2vh, 22px);
   }
   .interests-updates-container {
-    margin-top: 32px;
+    margin-top: clamp(16px, 3.2vh, 34px);
     gap: 32px;
   }
   .interests h3,
   .updates-section h3 {
-    font-size: 26px;
-    margin-bottom: 14px;
+    font-size: clamp(21px, 2.7vh, 26px);
+    margin-bottom: clamp(8px, 1.4vh, 14px);
+  }
+  .tag {
+    font-size: clamp(14px, 1.9vh, 16px);
+  }
+  .tag-container {
+    gap: clamp(7px, 1.1vh, 10px);
   }
   .updates-box {
-    max-height: 200px;
+    max-height: clamp(150px, 26vh, 220px);
   }
   .experience-section {
     margin-top: 3.5rem;
