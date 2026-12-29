@@ -508,12 +508,11 @@ a {
   #about {
     min-height: calc(100vh - 64px);
     box-sizing: border-box;
-    padding-top: clamp(1.5rem, 5vh, 3rem);
+    /* Top-align the hero and offset it so "Hi, I'm Renn!" sits a little below the
+       top of the sidebar photo, matching its original (pre-resize) position. */
+    padding-top: 69px;
     padding-bottom: clamp(1rem, 4vh, 2.5rem);
-    /* Center the hero block in the first screen so it fills tall monitors, but
-       fall back to top-aligned on short screens so nothing hides under the
-       sticky header. */
-    align-items: safe center;
+    align-items: flex-start;
   }
   .greeting-text {
     font-size: clamp(28px, 3.4vh, 32px);
@@ -541,8 +540,12 @@ a {
   .tag-container {
     gap: clamp(7px, 1.1vh, 10px);
   }
+  /* Let the updates box grow to match the height of the interests/tags column
+     so the two sections read as the same size, whatever the tags wrap to. */
   .updates-box {
-    max-height: clamp(150px, 26vh, 220px);
+    flex: 1 1 0;
+    min-height: 0;
+    max-height: none;
   }
   .experience-section {
     margin-top: 3.5rem;
@@ -657,7 +660,8 @@ footer {
   justify-content: center;
   align-items: flex-start;
   column-gap: clamp(2rem, 3.4vw, 4rem);
-  row-gap: clamp(2.75rem, 4.5vw, 4.5rem);
+  /* vh-based so two rows clear the fold on a typical laptop screen */
+  row-gap: clamp(1.75rem, 3.5vh, 3rem);
   max-width: 1040px;
   margin: 0.75rem auto 0;
   padding-bottom: 4.5rem;
@@ -673,7 +677,7 @@ footer {
 }
 
 .object-stage {
-  height: clamp(280px, 36vh, 400px);
+  height: clamp(240px, 33vh, 340px);
   display: flex;
   align-items: flex-end;
   justify-content: center;
@@ -705,7 +709,7 @@ footer {
 }
 
 .object-caption {
-  margin-top: 1.1rem;
+  margin-top: 0.85rem;
   display: flex;
   align-items: baseline;
   justify-content: space-between;
@@ -750,7 +754,7 @@ footer {
     flex-basis: 280px;
   }
   .object-stage {
-    height: clamp(260px, 38vh, 360px);
+    height: clamp(230px, 33vh, 330px);
   }
 }
 
