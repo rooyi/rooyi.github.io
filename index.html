@@ -9,7 +9,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Renn Su</title>
     <link rel="icon" type="image/png" href="./assets/cartoon.png" />
-    <link rel="stylesheet" href="styles.css?v=30">
+    <link rel="stylesheet" href="styles.css?v=36">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
     <script>
         // Apply the saved theme before first paint (no flash); mark that JS is on.
@@ -317,17 +317,67 @@ Embody, and Explain Human Values from Casual Conversations</h4>
                     </div>
 
                     <h3>Selected Projects</h3>
-                    <ul class="ongoing-projects-list">
-                        <li>
-                            Interfaces for Agent Swarms of Highly Multi-Agent Systems
-                        </li>
-                        <li>
-                            LLM Agent Simulations for Domain-Centered Attitude and Behavior Modeling
-                        </li>
-                        <li>
-                            Digital Twins for General Social Contexts
-                        </li>
-                    </ul>
+                    <div class="projects-list">
+
+                        <!-- Memory-Augmented Reasoning -->
+                        <div class="project-card">
+                            <span class="project-name">Memory-Augmented Reasoning via RL for Small Co-Scientist
+                                Models</span>
+                            <p class="project-desc">Built an RL post-training pipeline (SFT to GRPO) that teaches small 7B
+                                language models when to read and write external memory under a tight context budget, benchmarked
+                                on LABBench scientific reasoning tasks.</p>
+                            <div class="project-tags">
+                                <span class="tag">Python</span><span class="tag">LLM Post-Training</span><span
+                                    class="tag">Reinforcement Learning (GRPO)</span><span class="tag">Supervised
+                                    Fine-Tuning</span>
+                            </div>
+                            <div class="publication-links">
+                                <a href="https://github.com/rrsudev/dc-coscientist" class="publication-link"><i
+                                        class="fab fa-github"></i> Code</a>
+                                <a href="https://drive.google.com/file/d/13IcNIBpHu1yB7j-_1sudxrDjJkBU2bwE/view"
+                                    class="publication-link"><i class="fas fa-file-pdf"></i> Report</a>
+                            </div>
+                        </div>
+
+                        <!-- Psychologically Safe Endings -->
+                        <div class="project-card">
+                            <span class="project-name">Psychologically Safe Endings for AI Companions</span>
+                            <p class="project-desc">Architected a two-agent system (an adaptive user model coach and dynamic persona agent) that
+                                gradually disengages AI companion personas to counter manipulative goodbye tactics,
+                                evaluated with a model-agnostic LLM-judge harness.</p>
+                            <div class="project-tags">
+                                <span class="tag">Python</span><span class="tag">Multi-Agent Systems</span><span
+                                    class="tag">LLM-as-a-Judge</span><span class="tag">Eval Harness Design</span>
+                                    <span class="tag">AI Safety</span><span
+                                    class="tag">LiteLLM</span>
+                            </div>
+                            <div class="publication-links">
+                                <a href="https://github.com/rrsudev/ai-companion-endings" class="publication-link"><i
+                                        class="fab fa-github"></i> Code</a>
+                                <a href="./assets/pdfs/CS329X-AICompanionEndings.pdf" class="publication-link"><i
+                                        class="fas fa-file-pdf"></i> Report</a>
+                            </div>
+                        </div>
+
+                        <!-- Agent Fruitstand -->
+                        <div class="project-card">
+                            <span class="project-name">Agent Fruitstand: Interfaces for Supervising Parallel AI
+                                Agents</span>
+                            <p class="project-desc">Shipped a VS Code extension that visualizes Claude Code and Codex
+                                sub-agents in real time, mapping statuses, tool calls, and handoffs over a streaming event
+                                pipeline.</p>
+                            <div class="project-tags">
+                                <span class="tag">TypeScript</span><span class="tag">AI Agents</span><span
+                                    class="tag">Agent Observability</span><span class="tag">Developer Tooling</span><span
+                                    class="tag">Multi-Agent Systems</span>
+                            </div>
+                            <div class="publication-links">
+                                <a href="https://github.com/rrsudev/agent-orgchart" class="publication-link"><i
+                                        class="fab fa-github"></i> Code</a>
+                            </div>
+                        </div>
+
+                    </div>
                 </div>
 
 

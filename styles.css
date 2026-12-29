@@ -487,6 +487,69 @@ a {
   font-size: 11px;
 }
 
+/* Selected Projects */
+.projects-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  max-width: 750px;
+}
+
+.project-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 15px;
+  border-radius: 8px;
+  background-color: rgba(0, 0, 0, 0.02);
+  transition:
+    background-color 0.3s,
+    box-shadow 0.3s;
+}
+
+.project-card:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  background-color: rgba(0, 0, 0, 0.1);
+}
+
+.project-name {
+  font-size: 16px;
+  font-weight: bold;
+  color: var(--text-color);
+}
+
+.project-desc {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.4;
+  color: var(--text-color);
+  opacity: 0.8;
+}
+
+.project-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 2px;
+}
+
+.project-tags .tag {
+  background-color: rgba(0, 0, 0, 0.1);
+  color: var(--text-color);
+  padding: 4px 10px;
+  border-radius: 15px;
+  font-size: 14px;
+  cursor: default;
+}
+
+.project-tags .tag:hover {
+  background-color: rgba(0, 0, 0, 0.1);
+}
+
+.project-card .publication-links {
+  margin-top: 2px;
+}
+
 /* Experience Section */
 .experience-section {
   margin-top: 3rem;
