@@ -30,22 +30,11 @@ playhtml.init({
   }
 });
 
-// Start the muted hero video on load. This backs up the autoplay attribute, which
-// a browser may skip (e.g. if the tab was backgrounded while the page loaded).
-document.querySelectorAll('video.gallery-hero[autoplay]').forEach((video) => {
+// Start the muted gallery videos on load. This backs up the autoplay attribute,
+// which a browser may skip (e.g. if the tab was backgrounded while the page loaded).
+document.querySelectorAll('.gallery-section video[autoplay]').forEach((video) => {
   video.muted = true;
   video.play().catch(() => {});
-});
-
-// Let a click anywhere on a gallery video start it, not just the small native
-// play button. Clicks on the bottom control strip are left to the native
-// controls (scrub, volume, unmute, pause) so we don't fight them.
-document.querySelectorAll('.gallery-section video').forEach((video) => {
-  video.addEventListener('click', (e) => {
-    const CONTROL_STRIP = 48; // approx height of the native control bar
-    if (e.offsetY > video.clientHeight - CONTROL_STRIP) return;
-    video.play().catch(() => {});
-  });
 });
 
 // Reflect the saved theme onto <html>. The <head> init script does this before
