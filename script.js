@@ -37,6 +37,17 @@ document.querySelectorAll('video.gallery-hero[autoplay]').forEach((video) => {
   video.play().catch(() => {});
 });
 
+// Let a click anywhere on a gallery video start it, not just the small native
+// play button. Clicks on the bottom control strip are left to the native
+// controls (scrub, volume, unmute, pause) so we don't fight them.
+document.querySelectorAll('.gallery-section video').forEach((video) => {
+  video.addEventListener('click', (e) => {
+    const CONTROL_STRIP = 48; // approx height of the native control bar
+    if (e.offsetY > video.clientHeight - CONTROL_STRIP) return;
+    video.play().catch(() => {});
+  });
+});
+
 // Reflect the saved theme onto <html>. The <head> init script does this before
 // first paint on a fresh load; pageshow also covers back/forward-cache restores,
 // which skip that script and would otherwise show a stale theme.
